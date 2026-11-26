@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алексей Величко — портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: коротко, по-продуктовому, как карточка Apple
+   IDEA: одна страница-визитка: кто я, что сделал, где работал, что умею руками
+   PICTURE: плитка бота с крупной цифрой «1 неделя» как главный факт
+   COLOUR and TYPE: #f5f5f7 и белые карточки, почти чёрный текст, синий #0071e3; Inter
+   LAYOUT: слева аватар, имя и контакты; справа бенто: бот, агент, опыт, творчество */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);
+--mute:light-dark(#6e6e73,#a1a1a6);--blue:light-dark(#0071e3,#2997ff);--pill:light-dark(#f0f0f3,#2c2c2e);--line:light-dark(#e5e5ea,#38383a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+h1,h3{margin:0;letter-spacing:-.025em;text-wrap:balance}
+.page{max-width:1240px;margin:0 auto;min-height:100vh;padding:clamp(20px,3vw,40px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,2.5vw,32px);align-content:center}
+.me{display:flex;flex-direction:column;gap:16px;padding:8px 0}
+.photo{width:160px;height:160px;border-radius:28px;object-fit:cover;background:#fff;display:block}
+.meta{font-size:15px;font-weight:500;color:var(--ink);margin-top:-6px}
+.role{font-weight:600;color:var(--mute);font-size:16px}
+h1{font-size:clamp(38px,4.2vw,54px);line-height:1.03;font-weight:700}
+.pitch{font-size:18px;line-height:1.4;font-weight:500;color:var(--mute);margin:0}
+.pitch b{color:var(--ink);font-weight:600}
+.cta{display:grid;gap:10px;margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:980px;background:var(--blue);color:#fff !important;font-weight:600;font-size:16px;padding:0 22px}
+.btn.ghost{background:var(--card);color:var(--ink) !important}
+.btn small{font-weight:500;opacity:.75;font-size:14px}
+.btn:hover{text-decoration:none;filter:brightness(1.07)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.tile{background:var(--card);border-radius:28px;padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:10px}
+.k{font-size:13px;font-weight:600;color:var(--blue)}
+.tile h3{font-size:clamp(20px,1.9vw,24px);line-height:1.15;font-weight:700}
+.tile p{margin:0;color:var(--mute);font-size:15px}
+.num{font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.stats{display:flex;gap:12px 32px;flex-wrap:wrap;margin-top:4px}
+.stats small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:12.5px;padding:5px 11px;border-radius:980px;background:var(--pill)}
+.sec{grid-column:1/-1;margin:8px 0 -4px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-.025em}
+.sec:first-child{margin-top:0}
+.a{grid-column:span 4}.c{grid-column:span 2}.e{grid-column:span 3;grid-row:span 2}.f{grid-column:span 3}
+.jobs{list-style:none;margin:4px 0 0;padding:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.jobs li:first-child{border-top:0;padding-top:2px}
+.jobs strong{font-size:15px;font-weight:600}
+.jobs em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.jobs span{grid-column:1/-1;color:var(--mute);font-size:14px}
+@media (max-width:980px){.page{grid-template-columns:minmax(0,1fr)}.me .cta{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.a,.c,.e,.f{grid-column:span 6}.e{grid-row:auto}.me .cta{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="page">
+ <section class="me">
+  <img class="photo" src="me.jpg" alt="Алексей Величко" width="160" height="160">
+  <div class="role">Креатор · продажи и работа с клиентами</div>
+  <h1>Алексей Величко</h1>
+  <div class="meta">23 года · Самара · готов к удалёнке</div>
+  <p class="pitch">Придумываю, делаю руками <b>и сам продаю то, что сделал.</b> Ищу работу в креативной студии или маркетинговом агентстве.</p>
+  <div class="cta">
+   <a class="btn" href="https://t.me/notcapbynut">Написать <small>@notcapbynut</small></a>
+   <a class="btn ghost" href="https://t.me/leclipperbot">Мой бот <small>@leclipperbot</small></a>
+  </div>
+ </section>
+
+ <section class="bento" aria-label="Кейсы, опыт и творчество">
+  <h2 class="sec">Кейсы</h2>
+  <article class="tile a">
+   <span class="k">Кейс · свой продукт</span>
+   <h3>Le`Clipper Bot нарезает YouTube в Shorts</h3>
+   <p>Кидаешь ссылку на ролик, а нейросеть сама находит сильные моменты, режет их в вертикальные видео и накладывает субтитры. Бота я придумал, собрал, запустил на своём сервере и продаю по подписке.</p>
+   <div class="stats">
+    <div><div class="num">1 неделя</div><small>от идеи до первой продажи</small></div>
+    <div><div class="num">3</div><small>тарифа и реферальная программа</small></div>
+   </div>
+   <div class="tags"><span>Python</span><span>DeepSeek</span><span>Whisper</span><span>ЮKassa</span></div>
+  </article>
+
+  <article class="tile c">
+   <span class="k">Кейс · лидген</span>
+   <h3>ИИ-агент для лидгена</h3>
+   <p>Находит fashion- и beauty-бренды в Instagram и их ЛПР, а потом готовит сообщения по скрипту. Сделал его для AIW и презентовал руководству агентства.</p>
+   <div><div class="num">50–100</div><small style="display:block;color:var(--mute);font-size:13px;margin-top:4px">контактов в день по плану, вручную 10–15</small></div>
+  </article>
+
+  <h2 class="sec">Обо мне</h2>
+  <article class="tile e">
+   <span class="k">Опыт</span>
+   <h3>Где работал</h3>
+   <ul class="jobs">
+    <li><strong>Агентство AIW</strong><em>лидген</em><span>Продвижение fashion- и beauty-брендов: поиск брендов и ЛПР, первый контакт, передача тёплых лидов менеджерам.</span></li>
+    <li><strong>СК «ВТК»</strong><em>1 год</em><span>B2B-продажи магазинам и компаниям, дистрибьютор Henkel.</span></li>
+    <li><strong>Альфа-Банк</strong><em>6 мес.</em><span>Продажи банковских продуктов частным клиентам.</span></li>
+    <li><strong>Копирайтер</strong><em>тексты</em><span>Писал тексты для заказчиков.</span></li>
+    <li><strong>Менеджер по снабжению</strong><em>3 мес.</em><span>Работа с поставщиками, закупки и контроль сроков поставок.</span></li>
+    <li><strong>Армия</strong><em>срочная служба</em><span>Отслужил срочную службу.</span></li>
+   </ul>
+  </article>
+
+  <article class="tile f">
+   <span class="k">Образование</span>
+   <h3>Менеджмент и право</h3>
+   <ul class="jobs">
+    <li><strong>Высшее: менеджмент</strong><em>учусь</em><span>Очно-заочная форма, совмещаю с работой.</span></li>
+    <li><strong>Среднее специальное: юриспруденция</strong><em>окончил</em></li>
+    <li><strong>Курсы</strong><em>по месяцу</em><span>Помощник юриста и помощник риэлтора.</span></li>
+   </ul>
+  </article>
+
+  <article class="tile f">
+   <span class="k">Творчество</span>
+   <h3>Всегда делаю своё</h3>
+   <p>Ещё в школе делал моды и игры, а заодно занимался дизайном и монтажом: ролики, графика, моушн. Сейчас шью одежду и готовлю запуск своего бренда базовой одежды. Видео и картинки генерирую нейросетями, а через Claude собираю ботов и автоматизации.</p>
+   <div class="tags"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span><span>Figma</span><span>Нейросети</span></div>
+  </article>
+ </section>
+</main>
+</body>
+</html>
